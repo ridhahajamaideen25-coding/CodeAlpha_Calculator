@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Calculator - Mini Project 2</title>
+    <style>
+      body{
+        font-family: Times New Roman;
+        align-items: center;
+        justify-content: center;
+        background-color:#faf7ff;
+        display: flex;
+        height: 500px;
+      }
+      .calci{
+        background-color:#0a0a0a;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 25px rgba(0, 0, 0,0.4);
+      } 
+      input{
+        width: 90%;
+        margin-bottom: 10px;
+        padding: 10px;
+        text-align: right;
+        color:#d79bff;
+        background:#000;
+        border:2px solid #b74bff;
+        box-shadow:0 0 12px #b74bff;
+      }
+      button{
+        width: 50px;
+        height:50px;
+        margin: 5px;
+        font-size: 18px;
+        cursor: pointer;
+        background-color:#111;
+        color:#d79bff;
+      }
+      button:hover{
+        background-color:#b74bff;
+        color:#000;
+        transition:0.2s;
+        box-shadow:0 0 15px #b74bff,0 0 30px #b74bff;
+      }
+
+    </style>
+</head>
+  <body>
+    <div class="calci">
+      <input type="text" id="display" disabled>
+      <br>
+      <button onclick="press('1')">1</button>
+      <button onclick="press('2')">2</button>
+      <button onclick="press('3')">3</button>
+      <button onclick="press('4')">4</button><br>
+      <button onclick="press('5')">5</button>
+      <button onclick="press('6')">6</button>
+      <button onclick="press('7')">7</button>
+      <button onclick="press('8')">8</button><br>
+      <button onclick="press('9')">9</button>
+      <button onclick="press('0')">0</button>
+      <button onclick="press('+')">+</button>
+      <button onclick="press('-')">-</button><br>
+      <button onclick="press('*')">*</button>
+      <button onclick="press('/')">/</button>
+      <button onclick="press('.')">.</button>
+      <button onclick="calculate()">=</button><br>
+      <button onclick="clearrr()">C</button>
+    </div>
+    <script>
+      let display=document.getElementById("display");
+      function press(val){
+        display.value+=val;
+      }
+
+      function calculate(){
+        //eval - in built function, to perform arithmetic operations.
+        display.value = eval(display.value);
+      }
+      
+      //clear is an inbuilt function in javascript
+      function clearrr(){
+        display.value="";
+      }
+    </script>
+</body>
+</html>
